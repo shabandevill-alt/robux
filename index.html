@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fill Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #5865F2, #2C2F33);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box {
+      background: #1e1e1e;
+      padding: 25px;
+      border-radius: 12px;
+      width: 300px;
+      color: white;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    button {
+      background: #5865F2;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #4752c4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>SEND</h2>
+    <input type="text" id="name" placeholder="Enter your name">
+    <textarea id="message" placeholder="Paste here..."></textarea>
+    <button onclick="sendToDiscord()">Send</button>
+  </div>
+
+  <script>
+    const webhookURL = "https://discord.com/api/webhooks/1349694433758806067/7oAvK9J7U-1dLPVDH_ywqIrpZzOky3c7IobhQD9H6OkplXwPFyKAAMHMCfq15zDMh5xV";
+
+    function sendToDiscord() {
+      const name = document.getElementById("name").value;
+      const message = document.getElementById("message").value;
+
+      if (!name || !message) {
+        alert("Please fill both fields!");
+        return;
+      }
+
+      const data = {
+        content: `**Name:** ${name}\n**Message:** ${message}`
+      };
+
+      fetch(webhookURL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        alert("Sent successfully!");
+        document.getElementById("name").value = "";
+        document.getElementById("message").value = "";
+      })
+      .catch(err => {
+        alert("Error sending message");
+        console.error(err);
+      });
+    }
+  </script>
+
+</body>
+</html>
